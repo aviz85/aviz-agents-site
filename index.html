@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVIZ • סוכני AI לעסק שלך — Claude Code מותאם, מאובטח, מתוחזק</title>
+<meta name="description" content="מערכת סוכני AI מותאמת לעסק שלך, מבוססת Claude Code. פגישת אפיון, התקנה ביום עבודה אחד, תחזוקה חודשית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-2: #11141b;
+    --bg-3: #161a22;
+    --surface: #1c2029;
+    --surface-hi: #242833;
+    --border: #2a2f3c;
+    --border-hi: #3a4050;
+    --text: #e7e9ef;
+    --text-dim: #a0a6b4;
+    --text-muted: #6b7180;
+    --accent: #ff7a4d;
+    --accent-2: #ffb37a;
+    --accent-soft: rgba(255, 122, 77, 0.12);
+    --purple: #8b7dff;
+    --teal: #5fd4c5;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --maxw: 1180px;
+    --section-pad: clamp(60px, 8vw, 120px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Heebo', 'Rubik', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; direction: ltr; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 13, 18, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px clamp(20px, 4vw, 40px);
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; font-size: 14px; font-weight: 500; color: var(--text-dim); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent);
+    color: #0b0d12 !important;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255, 122, 77, 0.3); }
+
+  @media (max-width: 760px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: clamp(70px, 11vw, 140px) 0 clamp(60px, 8vw, 100px);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 0%, rgba(139, 125, 255, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 10% 20%, rgba(255, 122, 77, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    border: 1px solid rgba(255, 122, 77, 0.25);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 122, 77, 0.25);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  h1.hero-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+  .hero-title .accent {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--text-dim);
+    margin-bottom: 36px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0d12;
+    box-shadow: 0 10px 30px rgba(255, 122, 77, 0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 122, 77, 0.4); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-hi);
+  }
+  .btn-ghost:hover { background: var(--surface); border-color: var(--text-dim); }
+
+  /* Terminal visual */
+  .terminal {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    transform: rotate(1deg);
+    font-size: 13.5px;
+  }
+  .terminal-head {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--bg-3);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-head .d { width: 12px; height: 12px; border-radius: 50%; background: #3a4050; }
+  .terminal-head .d.r { background: #ff5f56; }
+  .terminal-head .d.y { background: #ffbd2e; }
+  .terminal-head .d.g { background: #27c93f; }
+  .terminal-body { padding: 20px; direction: ltr; font-family: 'JetBrains Mono', monospace; line-height: 1.7; }
+  .t-prompt { color: var(--teal); }
+  .t-cmd { color: var(--text); }
+  .t-out { color: var(--text-dim); }
+  .t-tag { color: var(--accent-2); }
+  .t-ok { color: #7bd389; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: var(--section-pad) 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 64px; }
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin-bottom: 18px;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .section-sub {
+    color: var(--text-dim);
+    font-size: 17px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ---------- CONCEPT ---------- */
+  .concept {
+    background: linear-gradient(180deg, transparent 0%, var(--bg-2) 100%);
+  }
+  .three-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 800px) { .three-cols { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi); }
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .card-icon.purple { background: rgba(139, 125, 255, 0.12); color: var(--purple); }
+  .card-icon.teal { background: rgba(95, 212, 197, 0.12); color: var(--teal); }
+  .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .card p { color: var(--text-dim); font-size: 15px; line-height: 1.65; }
+
+  /* ---------- AGENTS LIBRARY ---------- */
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 960px) { .agents-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .agents-grid { grid-template-columns: 1fr; } }
+  .agent-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.2s ease;
+  }
+  .agent-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .agent-card .agent-head {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .agent-card .badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .badge.lib { background: rgba(95, 212, 197, 0.12); color: var(--teal); }
+  .badge.custom { background: rgba(139, 125, 255, 0.12); color: var(--purple); }
+  .agent-card h4 { font-size: 17px; font-weight: 700; }
+  .agent-card p { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+  .agent-tools {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .tool-chip {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-3);
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    direction: ltr;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process {
+    background: var(--bg-2);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+  }
+  @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Rubik', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+    opacity: 0.9;
+  }
+  .step h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  .step p { color: var(--text-dim); font-size: 15px; margin-bottom: 16px; }
+  .step .step-price {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing-block {
+    margin-bottom: 50px;
+  }
+  .pricing-block h3 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pricing-block h3::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .price-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .price-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr 1.2fr;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row:hover { background: var(--surface-hi); }
+  .price-row-header {
+    background: var(--bg-3);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+  }
+  .price-name { font-weight: 700; font-size: 16px; }
+  .price-desc { color: var(--text-dim); font-size: 14px; line-height: 1.55; }
+  .price-amount {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-align: left;
+    direction: ltr;
+    white-space: nowrap;
+  }
+  .price-amount .unit { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  @media (max-width: 720px) {
+    .price-row { grid-template-columns: 1fr; gap: 8px; }
+    .price-row-header { display: none; }
+    .price-amount { text-align: right; color: var(--accent-2); }
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(255, 122, 77, 0.08), rgba(139, 125, 255, 0.08));
+    border: 1px solid rgba(255, 122, 77, 0.25);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: start;
+  }
+  .highlight-box .icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .highlight-box h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .highlight-box p { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+  /* ---------- RECURRING TIERS ---------- */
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 860px) { .tiers { grid-template-columns: 1fr; } }
+  .tier {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    position: relative;
+  }
+  .tier.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--surface) 0%, rgba(255, 122, 77, 0.06) 100%);
+  }
+  .tier-ribbon {
+    position: absolute;
+    top: -12px;
+    right: 24px;
+    background: var(--accent);
+    color: #0b0d12;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tier-name { font-size: 14px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+  .tier-price {
+    font-family: 'Rubik', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    direction: ltr;
+    text-align: right;
+  }
+  .tier-price .period { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+  .tier-desc { color: var(--text-dim); font-size: 14px; margin-bottom: 24px; }
+  .tier-feat { list-style: none; }
+  .tier-feat li {
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+    align-items: start;
+    border-bottom: 1px solid var(--border);
+  }
+  .tier-feat li:last-child { border-bottom: none; }
+  .tier-feat li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ---------- SECURITY ---------- */
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 720px) { .security-grid { grid-template-columns: 1fr; } }
+  .sec-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 22px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: start;
+  }
+  .sec-item .sec-icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(95, 212, 197, 0.12);
+    color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .sec-item h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .sec-item p { color: var(--text-dim); font-size: 14px; line-height: 1.55; }
+
+  /* ---------- REQUIREMENTS ---------- */
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 800px) { .req-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .req-grid { grid-template-columns: 1fr; } }
+  .req {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 22px;
+    text-align: center;
+  }
+  .req .req-num {
+    font-family: 'Rubik', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .req .req-label { font-size: 13px; color: var(--text-dim); }
+
+  /* ---------- FAQ ---------- */
+  details.faq {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease;
+  }
+  details.faq[open] { border-color: var(--border-hi); }
+  details.faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: '+';
+    font-size: 24px;
+    color: var(--accent);
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+  details.faq[open] summary::after { transform: rotate(45deg); }
+  details.faq p {
+    margin-top: 14px;
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    background: linear-gradient(135deg, var(--accent) 0%, #ff9a6b 100%);
+    border-radius: 24px;
+    padding: clamp(40px, 6vw, 72px);
+    text-align: center;
+    color: #0b0d12;
+    position: relative;
+    overflow: hidden;
+    margin: 40px 0;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.15), transparent 50%);
+    pointer-events: none;
+  }
+  .cta h2 { color: #0b0d12; max-width: 800px; }
+  .cta p { font-size: 18px; color: rgba(11, 13, 18, 0.75); max-width: 600px; margin: 20px auto 32px; }
+  .cta .btn-primary {
+    background: #0b0d12;
+    color: var(--accent);
+    box-shadow: 0 14px 40px rgba(11, 13, 18, 0.3);
+  }
+  .cta .btn-primary:hover { background: #1a1d27; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 50px 0 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  footer .foot-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+  footer a:hover { color: var(--text); }
+  footer .built-with {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    opacity: 0.7;
+  }
+
+  /* ---------- UTILITY ---------- */
+  .note {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 12px;
+  }
+
+  /* Smooth reveals */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">A</span>
+      <span>AVIZ • AI</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#concept">הקונספט</a>
+      <a href="#agents">סוכנים</a>
+      <a href="#process">תהליך</a>
+      <a href="#pricing">מחירון</a>
+      <a href="#faq">שאלות</a>
+      <a href="#contact" class="nav-cta">קבע פגישת אפיון</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Claude Code לעסק שלך — מותאם, מאובטח, מתוחזק</span>
+      </div>
+      <h1 class="hero-title">
+        צוות של <span class="accent">סוכני AI</span> שעובד לצד הצוות האנושי שלך
+      </h1>
+      <p class="hero-sub">
+        מערכת סוכני Claude Code מותאמת בדיוק לתהליכי העבודה של העסק שלך. כל סוכן מקבל גישה מוגבלת, הרשאות מדויקות, תיעוד מלא — ורץ על המחשב שלך, לא בענן של מישהו אחר.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">קבע פגישת אפיון — 1,000 ₪</a>
+        <a href="#pricing" class="btn btn-ghost">צפה במחירון המלא</a>
+      </div>
+      <p class="note">הסכום נזקף במלואו על יום ההתקנה אם תמשיך תוך 60 יום</p>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-head">
+        <span class="d r"></span><span class="d y"></span><span class="d g"></span>
+      </div>
+      <div class="terminal-body">
+<span class="t-prompt">$</span> <span class="t-cmd">claude -p "סכם הזמנות השבוע"</span><br>
+<span class="t-out">[agent: <span class="t-tag">sales-reporter</span>]</span><br>
+<span class="t-out">→ קורא מרווחית API...</span><br>
+<span class="t-out">→ מנתח 47 הזמנות...</span><br>
+<span class="t-out">→ שולח דוח ל-WhatsApp</span><br>
+<span class="t-ok">✓ סיימתי ב-12 שניות</span><br><br>
+<span class="t-prompt">$</span> <span class="t-cmd">claude -p "תייק תמונות מקבוצה"</span><br>
+<span class="t-out">[agent: <span class="t-tag">wa-archivist</span>]</span><br>
+<span class="t-out">→ 142 תמונות חדשות</span><br>
+<span class="t-out">→ מסווג לתיקיות...</span><br>
+<span class="t-ok">✓ מוכן בתיקיית ~/Documents</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONCEPT ========== -->
+<section id="concept" class="concept">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">הקונספט</div>
+      <h2>לא צ'אטבוט. לא SaaS. <span style="background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">צוות סוכנים אמיתי.</span></h2>
+      <p class="section-sub">
+        Claude Code הוא לא רק AI שמדבר — הוא AI שיכול לעבוד. אנחנו מתקינים אצלך מערכת שנותנת לצוות שלך אוטומציה אמיתית, שקופה, ותחת שליטה מלאה.
+      </p>
+    </div>
+
+    <div class="three-cols">
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <h3>רץ אצלך, לא בענן זר</h3>
+        <p>
+          המערכת מותקנת במחשב שלך, במכולה מאובטחת (Linux container). הנתונים של העסק לא יוצאים החוצה בלי שתאשר. אפילו הסוכנים עצמם מגובים ב-GitHub פרטי של העסק.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">🔐</div>
+        <h3>הרשאות לפי תפקיד</h3>
+        <p>
+          כל עובד מקבל גישה רק לסוכנים שרלוונטיים לו. כל סוכן מקבל רק את הכלים שהוא צריך. אין "בואו ניתן לו הכל ונראה מה יקרה" — יש רשימת הרשאות מדויקת, מתועדת, וניתנת לביקורת.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🧩</div>
+        <h3>ספרייה מוכנה + התאמה אישית</h3>
+        <p>
+          יש לנו ספרייה של סוכנים מוכנים למשימות נפוצות (ניתוח מכירות, תיוק מסמכים, תזכורות, ארגון תמונות מ-WhatsApp). מה שחסר — בונים מותאם אישית לעסק שלך.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AGENTS LIBRARY ========== -->
+<section id="agents">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">ספריית הסוכנים</div>
+      <h2>דוגמאות לסוכנים שנבנו ללקוחות אמיתיים</h2>
+      <p class="section-sub">
+        הספרייה מתרחבת עם כל לקוח חדש. סוכן שנבנה ללקוח אחד — הופך למוצר מדף שמגיע ללקוח הבא בעלות נמוכה יותר.
+      </p>
+    </div>
+
+    <div class="agents-grid">
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>סוכן מכירות</h4>
+          <span class="badge lib">ספרייה</span>
+        </div>
+        <p>מתחבר ל-ERP (רווחית / Priority / SAP) ומוציא דוחות ad-hoc, התראות מלאי, הכנת הצעות מחיר, סיכום הזמנות יומי ל-WhatsApp.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">erp-api</span>
+          <span class="tool-chip">whatsapp</span>
+          <span class="tool-chip">schedule</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>מארגן WhatsApp</h4>
+          <span class="badge lib">ספרייה</span>
+        </div>
+        <p>עוקב אחרי קבוצות WhatsApp, מוריד תמונות/מסמכים, מסווג לתיקיות חכמות לפי תוכן, שם שולח, או תאריך. חוסך שעות של קיטלוג ידני.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">baileys</span>
+          <span class="tool-chip">vision</span>
+          <span class="tool-chip">filesystem</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>עוזר דוא"ל</h4>
+          <span class="badge lib">ספרייה</span>
+        </div>
+        <p>קורא מיילים נכנסים, מסנן חשוב מלא-חשוב, מכין טיוטות תשובה, מארכב אוטומטית. עובד עם Gmail או Outlook דרך API רשמי.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">gmail</span>
+          <span class="tool-chip">draft</span>
+          <span class="tool-chip">classify</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>שדרוג תמונות לדפוס</h4>
+          <span class="badge lib">ספרייה</span>
+        </div>
+        <p>לוקח תמונת AI ברזולוציה נמוכה, מעלה ל-300 DPI לדפוס (עד 6000×6000 פיקסלים), מתקן אזורים בעייתיים עם inpainting, מוציא Illustrator ready.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">upscale</span>
+          <span class="tool-chip">inpaint</span>
+          <span class="tool-chip">illustrator</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>דוחות מתוזמנים</h4>
+          <span class="badge lib">ספרייה</span>
+        </div>
+        <p>רץ כל בוקר ב-8:00, אוסף נתונים ממערכות שונות (מכירות, מלאי, הפעילות באתר), מכין דוח HTML, שולח למנהל ב-WhatsApp או מייל.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">cron</span>
+          <span class="tool-chip">aggregate</span>
+          <span class="tool-chip">report</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>סוכן CRM</h4>
+          <span class="badge lib">ספרייה</span>
+        </div>
+        <p>מנהל אינטראקציות, לידים, פגישות ולוחות זמנים. מעדכן את ה-CRM הפנימי, מוציא סיכומי פגישה אוטומטית, שולח follow-ups במועד.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">calendar</span>
+          <span class="tool-chip">transcribe</span>
+          <span class="tool-chip">followup</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>יצירת תוכן שיווקי</h4>
+          <span class="badge custom">מותאם</span>
+        </div>
+        <p>בונה וריאציות של תוכן (טקסט, סרטונים קצרים, תמונות) לפי הטון של המותג. מגייס ומתזמן פוסטים לאינסטגרם, פייסבוק, טיקטוק.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">image-gen</span>
+          <span class="tool-chip">video-gen</span>
+          <span class="tool-chip">social</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>מנתח שיחות מכירה</h4>
+          <span class="badge custom">מותאם</span>
+        </div>
+        <p>מתמלל שיחות Zoom/Teams, מזהה התנגדויות, סימני עניין, הצעות שלא הושלמו. מוציא דוח למנהל המכירות, מעדכן CRM.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">transcribe</span>
+          <span class="tool-chip">nlp</span>
+          <span class="tool-chip">crm</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-head">
+          <h4>אוטומציה בהתאמה אישית</h4>
+          <span class="badge custom">מותאם</span>
+        </div>
+        <p>יש לכם תהליך ידני שגוזל שעות? בפגישת האפיון נזהה אותו, נגדיר את הסוכן המתאים, ונבנה לכם אותו. זו ההתמחות שלנו.</p>
+        <div class="agent-tools">
+          <span class="tool-chip">custom</span>
+          <span class="tool-chip">any-api</span>
+          <span class="tool-chip">any-tool</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section id="process" class="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">התהליך</div>
+      <h2>משלב האפיון ועד שהסוכנים עובדים — שבועיים</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>פגישת אפיון</h3>
+        <p>
+          שעתיים-שלוש שבהן נלמד את תהליכי העבודה שלך, נזהה היכן AI יוסיף ערך אמיתי, ותצא עם מסמך אפיון כתוב: רשימת סוכנים מוצעים, הערכת ROI, והצעת מחיר מפורטת.
+        </p>
+        <span class="step-price">1,000 ₪ • נזקף על ההתקנה</span>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>יום התקנה</h3>
+        <p>
+          6 שעות בבית הלקוח או מרחוק. התקנת התשתית (container + Claude Code), חיבור כל האינטגרציות, בניית 3 סוכנים, הדרכה לצוות, וגיבוי לGitHub של העסק.
+        </p>
+        <span class="step-price">5,000 ₪ ליום • עד 3 סוכנים</span>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>ריטיינר חודשי</h3>
+        <p>
+          המערכת לא נשארת סטטית. ה-APIs משתנים, סקילים מתעדכנים, צרכים חדשים נולדים. הריטיינר מבטיח שהסוכנים שלך תמיד בתפקוד מלא, עם תמיכה מהירה כשמשהו נשבר.
+        </p>
+        <span class="step-price">החל מ-500 ₪/חודש</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">המחירון המלא</div>
+      <h2>שקיפות מלאה. בלי הפתעות.</h2>
+      <p class="section-sub">
+        כל המחירים בשקלים חדשים, לפני מע"מ. התמחור מבוסס על היקף עבודה ברור — לא על שעות עבודה.
+      </p>
+    </div>
+
+    <!-- Block 1: Discovery & Installation -->
+    <div class="pricing-block">
+      <h3>אפיון והתקנה (חד פעמי)</h3>
+      <div class="price-table">
+        <div class="price-row price-row-header">
+          <div>שם</div>
+          <div>מה כלול</div>
+          <div>מחיר</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">פגישת אפיון</div>
+          <div class="price-desc">2-3 שעות עבודה משותפת, מסמך אפיון כתוב, רשימת סוכנים מוצעים לפי עדיפות, הערכת ROI, הצעת מחיר מפורטת. הסכום נזקף במלואו על ההתקנה אם ממשיכים תוך 60 יום.</div>
+          <div class="price-amount">1,000 <span class="unit">₪</span></div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">יום התקנה (1-3 סוכנים)</div>
+          <div class="price-desc">6 שעות עבודה, התקנת תשתית, חיבור אינטגרציות, בניית עד 3 סוכנים מהספרייה, הדרכת צוות, גיבוי GitHub.</div>
+          <div class="price-amount">5,000 <span class="unit">₪</span></div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">יומיים התקנה (4-6 סוכנים)</div>
+          <div class="price-desc">הנחת חבילה. 4-6 סוכנים, העבודה מפוצלת לשני ימים (בדרך כלל צמודים).</div>
+          <div class="price-amount">9,500 <span class="unit">₪</span></div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">3 ימי התקנה (7-9 סוכנים)</div>
+          <div class="price-desc">הנחת חבילה מוגדלת. מומלץ לעסקים עם תהליכים מרובים שרוצים לעבור דיגיטציה משמעותית.</div>
+          <div class="price-amount">13,500 <span class="unit">₪</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 2: Tweaks & Custom -->
+    <div class="pricing-block">
+      <h3>שינויים וסוכנים מותאמים אישית</h3>
+      <div class="price-table">
+        <div class="price-row price-row-header">
+          <div>סוג</div>
+          <div>תיאור</div>
+          <div>מחיר</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Tweak של סוכן קיים</div>
+          <div class="price-desc">שינוי prompt, הוספת סקיל קטן, התאמה לתהליך ספציפי. לא דורש יום התקנה נפרד.</div>
+          <div class="price-amount">1,500 – 3,000 <span class="unit">₪</span></div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">סוכן מותאם • פשוט</div>
+          <div class="price-desc">אינטגרציה יחידה, 1-2 סקילים, לוגיקה בסיסית. 2-4 ימי עבודה.</div>
+          <div class="price-amount">6,000 – 10,000 <span class="unit">₪</span></div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">סוכן מותאם • בינוני</div>
+          <div class="price-desc">מספר אינטגרציות, 3-5 סקילים, לוגיקה מורכבת. 1-2 שבועות עבודה.</div>
+          <div class="price-amount">15,000 – 25,000 <span class="unit">₪</span></div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">סוכן מותאם • מורכב</div>
+          <div class="price-desc">MCP חדש, ניהול state, multi-step workflows. תמחור אישי לפי scope.</div>
+          <div class="price-amount">החל מ-30,000 <span class="unit">₪</span></div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="icon">💡</div>
+        <div>
+          <h4>הנחת ספרייה — 25% הנחה על פיתוח מותאם</h4>
+          <p>אם הסוכן שאנחנו בונים לכם יכול להיהפך לגרסה גנרית בספריית הסוכנים שלנו (ללא נתונים או לוגיקה ייחודיים לעסק שלכם) — אתם מקבלים 25% הנחה על הפיתוח. שווה לשני הצדדים.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 3: Recurring -->
+    <div class="pricing-block">
+      <h3>חבילות ריטיינר חודשי</h3>
+      <p class="section-sub" style="text-align: right; margin: 0 0 24px; max-width: none;">
+        המערכת דורשת תחזוקה: APIs משתנים, סקילים מתעדכנים, צרכים מתפתחים. בחרו את החבילה המתאימה לעסק שלכם. התחייבות מינימום 12 חודשים.
+      </p>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-name">Basic</div>
+          <div class="tier-price">500-800<span class="period"> ₪/חודש</span></div>
+          <div class="tier-desc">לעסקים קטנים עם 2-4 סוכנים שעובדים יציב.</div>
+          <ul class="tier-feat">
+            <li>עדכוני סקילים אוטומטיים</li>
+            <li>Monitoring על כל הסוכנים</li>
+            <li>תמיכה ב-bugs תוך 48 שעות</li>
+            <li>גיבוי יומי ל-GitHub פרטי</li>
+            <li>עדכוני אבטחה</li>
+          </ul>
+        </div>
+
+        <div class="tier featured">
+          <div class="tier-ribbon">הכי פופולרי</div>
+          <div class="tier-name">Pro</div>
+          <div class="tier-price">1,500-2,500<span class="period"> ₪/חודש</span></div>
+          <div class="tier-desc">לעסקים עם 5-8 סוכנים שרוצים לצמוח.</div>
+          <ul class="tier-feat">
+            <li>כל מה שכלול ב-Basic</li>
+            <li>שעת tweaks חודשית ללא עלות נוספת</li>
+            <li>סוכן חדש קטן פעם ב-3 חודשים</li>
+            <li>תמיכה תוך 24 שעות</li>
+            <li>פגישת retrospective רבעונית</li>
+          </ul>
+        </div>
+
+        <div class="tier">
+          <div class="tier-name">Enterprise</div>
+          <div class="tier-price">5,000+<span class="period"> ₪/חודש</span></div>
+          <div class="tier-desc">לעסקים עם 9+ סוכנים, SLA, ודרישות מותאמות.</div>
+          <ul class="tier-feat">
+            <li>כל מה שכלול ב-Pro</li>
+            <li>SLA עם זמני תגובה מובטחים</li>
+            <li>On-call לתקלות קריטיות</li>
+            <li>פיתוח רבעוני מותאם אישית</li>
+            <li>איש קשר ייעודי</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="icon">🎯</div>
+        <div>
+          <h4>מתי להתחיל ריטיינר?</h4>
+          <p>הריטיינר מתחיל אוטומטית אחרי יום ההתקנה עם 3 חודשי Basic כלולים במחיר. אחרי זה תבחרו את החבילה המתאימה. רוב הלקוחות בוחרים Pro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECURITY ========== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">אבטחה ופרטיות</div>
+      <h2>הנתונים שלך נשארים אצלך</h2>
+      <p class="section-sub">
+        אבטחה היא לא feature — היא תנאי יסודי. המערכת נבנית מהיום הראשון עם בידוד, הרשאות מינימליות, ותיעוד מלא.
+      </p>
+    </div>
+
+    <div class="security-grid">
+      <div class="sec-item">
+        <div class="sec-icon">📦</div>
+        <div>
+          <h4>בידוד מלא במכולת Linux</h4>
+          <p>כל הסוכנים רצים במכולה מאובטחת. אין להם גישה לשאר המחשב אלא אם אישרתם במפורש. גם אם משהו ישתבש — הנזק מוגבל לגמרי.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">🔑</div>
+        <div>
+          <h4>Credentials אצלך, לא אצלנו</h4>
+          <p>כל הסיסמאות ומפתחות ה-API נשמרים במחשב שלך בלבד. אנחנו לא רואים אותם, לא שומרים אותם, ולא מעבירים אותם לשום מקום.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">🛡️</div>
+        <div>
+          <h4>הרשאות whitelist — לא blacklist</h4>
+          <p>כל סוכן מקבל רשימה מוגדרת של כלים שהוא רשאי להשתמש בהם. אין לסוכנים גישה חופשית ל-bash, לרשת, או לקבצים שלא הוגדרו.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">📜</div>
+        <div>
+          <h4>Audit log מלא</h4>
+          <p>כל הרצה של כל סוכן נרשמת: מי הפעיל, מתי, עם איזה prompt, ומה הייתה התוצאה. מושלם לבקרה, דיבאג, ועמידה בדרישות פרטיות.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">🔄</div>
+        <div>
+          <h4>Git backup אוטומטי</h4>
+          <p>כל הסוכנים, הסקילים, וההגדרות מגובים אוטומטית ל-GitHub פרטי של העסק שלך. מחשב נדפק? שחזור מלא ב-15 דקות.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">📝</div>
+        <div>
+          <h4>NDA חתום אוטומטית</h4>
+          <p>לפני כל גישה לנתוני העסק שלך — חותמים על NDA הדדי. מסמך סטנדרטי, עובר לעורך-הדין שלך לאישור אם תרצה.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REQUIREMENTS ========== -->
+<section style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">דרישות מערכת</div>
+      <h2>מה צריך להיות במחשב?</h2>
+      <p class="section-sub">
+        דרישות בסיסיות שרוב המחשבים המודרניים עומדים בהן. אם יש ספק — נבדוק בפגישת האפיון.
+      </p>
+    </div>
+
+    <div class="req-grid">
+      <div class="req">
+        <div class="req-num">16GB</div>
+        <div class="req-label">זיכרון RAM מומלץ<br>(8GB מינימום)</div>
+      </div>
+      <div class="req">
+        <div class="req-num">50GB</div>
+        <div class="req-label">שטח דיסק פנוי</div>
+      </div>
+      <div class="req">
+        <div class="req-num">macOS 13+<br>Win 11 / Ubuntu 22+</div>
+        <div class="req-label">מערכת הפעלה</div>
+      </div>
+      <div class="req">
+        <div class="req-num">חיבור<br>אינטרנט</div>
+        <div class="req-label">יציב, לא חייב גיגה</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="container" style="max-width: 820px;">
+    <div class="section-head">
+      <div class="section-label">שאלות נפוצות</div>
+      <h2>מה שחשוב לדעת לפני שמתחילים</h2>
+    </div>
+
+    <details class="faq">
+      <summary>מה ההבדל בין זה ל-ChatGPT Plus או Gemini?</summary>
+      <p>
+        ChatGPT / Gemini הם ממשקי צ'אט — אתה שואל, הם עונים. Claude Code הוא שכבה מעל זה: הוא יכול לבצע פעולות במחשב שלך (לקרוא קבצים, להריץ פקודות, לחבר אינטגרציות), להתחבר ל-APIs של המערכות שלך (רווחית, WhatsApp, Gmail), ולהיות מופעל אוטומטית במועדים מתוזמנים. זה ההבדל בין "עוזר שמדבר איתך" ל-"עובד שעושה את המשימה".
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>כמה זמן עד שהמערכת תעבוד אצלי?</summary>
+      <p>
+        פגישת אפיון: תוך שבוע מהפנייה. יום התקנה: עוד 7-14 יום (תלוי בזמינות ובדרישות של הסוכנים). סה"כ מ-"החלטתי" עד "זה עובד": 2-3 שבועות. סוכנים מותאמים אישית שדורשים פיתוח — 2-6 שבועות נוספים אחרי ההתקנה הבסיסית.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>האם יש התחייבות? מה קורה אם אני רוצה להפסיק?</summary>
+      <p>
+        ההתקנה היא חד פעמית ושלך לתמיד — גם אם תבטל ריטיינר, הסוכנים ימשיכו לרוץ. הריטיינר דורש התחייבות של 12 חודשים מינימום כדי שנוכל לתת שירות יציב. לאחר השנה הראשונה — ביטול בהודעה של חודש מראש. אם מחליטים לפרוש לחלוטין: כל הסקילים, הסוכנים והקוד שייכים לעסק שלכם, מגובים ב-GitHub שלכם.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>מה קורה אם סוכן שובר משהו או מטעה?</summary>
+      <p>
+        קודם כל — הסוכנים רצים במכולה מבודדת עם הרשאות מינימליות, כך שהנזק האפשרי מוגבל לגמרי. שנית — כל פעולה רגישה דורשת אישור ידני לפני ביצוע. שלישית — Audit log מלא מאפשר לאתר בדיוק מה קרה. במקרה חריג של כשל — הריטיינר מכסה תיקון מהיר. החוזה כולל גם הגבלת אחריות ברורה.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>האם אני צריך לדעת קוד?</summary>
+      <p>
+        לא. הלקוחות שלנו הם בעלי עסקים, לא מפתחים. אנחנו מתקינים, מגדירים, ומלמדים אותך להשתמש. הפעלה יומיומית זה פקודה פשוטה אחת או הפעלה מתוזמנת אוטומטית. אם אתה יודע לכתוב WhatsApp — אתה יודע להפעיל סוכן.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>על מה מבוססת העלות החודשית של Claude עצמו?</summary>
+      <p>
+        כל עסק פותח חשבון Anthropic משלו (100-200$ לחודש, תלוי בהיקף השימוש). זה משולם ישירות ל-Anthropic, לא עוברים אצלנו. אנחנו עוזרים להגדיר את החשבון, אבל הוא שייך לעסק שלך לחלוטין.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>האם המידע שלנו מגיע ל-Anthropic?</summary>
+      <p>
+        כשסוכן מריץ prompt, הטקסט של ה-prompt נשלח לשרתי Anthropic (זה איך שהמודל עובד). לפי המדיניות הרשמית של Anthropic לחשבונות API — הנתונים לא משמשים לאימון המודל. עם זאת, אם יש לכם מידע סודי במיוחד (רפואי, משפטי, פיננסי) — נדון בפגישת האפיון ונבנה מנגנוני redaction או שימוש במודלים מקומיים.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>האם אפשר לחבר את הסוכנים ל-WhatsApp?</summary>
+      <p>
+        כן, בשני אופנים: (1) לשימוש פנימי של צוות העסק — דרך חיבור ל-WhatsApp אישי של העובד, (2) לתקשורת עם לקוחות חיצוניים — דרך WhatsApp Business Cloud API הרשמי של Meta. הבחירה תלויה ב-use case ותידון בפגישת האפיון.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>כמה חיסכון בזמן זה מביא בפועל?</summary>
+      <p>
+        תלוי לגמרי בסוכנים ובתהליך. לקוחות טיפוסיים חוסכים 5-15 שעות בשבוע לעובד. סוכן לתיוק תמונות מ-WhatsApp חוסך לבד 3-5 שעות בשבוע. סוכן לדוחות יומיים חוסך 30 דקות × 5 ימים = 2.5 שעות. בפגישת האפיון נחשב ROI ספציפי לעסק שלך.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>מה אם אני חושב על זה אבל לא בטוח?</summary>
+      <p>
+        בדיוק בגלל זה פגישת האפיון עולה רק 1,000 ₪ — סכום שמסנן סקרנים אבל לא חוסם רציניים. אחרי הפגישה תקבל מסמך מפורט ותוכל להחליט ללא לחץ. אם לא ממשיכים — הקטנתם סיכון במאה אחוז, ויש לכם מסמך שימושי ביד.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section id="contact">
+  <div class="container">
+    <div class="cta">
+      <h2>מוכנים לצוות סוכני AI משלכם?</h2>
+      <p>
+        פגישת אפיון של שעתיים-שלוש, מסמך אפיון מפורט ביד, והחלטה ללא לחץ. אם ממשיכים — הסכום נזקף על ההתקנה.
+      </p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap: wrap;">
+        <a href="mailto:avizmaeir@gmail.com?subject=פגישת%20אפיון%20-%20Claude%20Code%20לעסק" class="btn btn-primary">שלח מייל</a>
+        <a href="https://wa.me/972503973736?text=היי%20אביץ,%20ראיתי%20את%20האתר%20ואני%20רוצה%20לקבוע%20פגישת%20אפיון" class="btn btn-ghost" style="background: rgba(11,13,18,0.1); color: #0b0d12; border-color: rgba(11,13,18,0.2);">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="foot-links">
+      <a href="#concept">הקונספט</a>
+      <a href="#agents">סוכנים</a>
+      <a href="#process">תהליך</a>
+      <a href="#pricing">מחירון</a>
+      <a href="#faq">שאלות</a>
+      <a href="https://linktr.ee/aviz85">Linktree</a>
+    </div>
+    <div>AVIZ • אברהם יצחק מאיר • עוסק מורשה • ת.ז. 021678206</div>
+    <div style="margin-top: 8px;">avizmaeir@gmail.com • 050-397-3736</div>
+    <div class="built-with">נבנה עם Claude Code — איך אחרת?</div>
+  </div>
+</footer>
+
+<script>
+  // Simple reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.card, .agent-card, .step, .tier, .sec-item, .req, .pricing-block').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
